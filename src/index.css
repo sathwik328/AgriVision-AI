@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #17134a;
+  --color-brand: #3730a3;
+  --color-marigold: #f5a800;
+  --color-paper: #f6f6fc;
+  --color-line: #dddcee;
+  --color-muted: #59557f;
+  --color-chilli: #c4214b;
+  --color-sky2: #1d5fd6;
+  --font-sans: 'Anek Latin Variable', 'Anek Telugu Variable', 'Anek Devanagari Variable', system-ui, sans-serif;
+}
+
+html { color-scheme: light; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+#print-root { display: none; }
+
+/* Signboard type: the narrow, heavy lettering painted on village boards. */
+.sign { font-stretch: 82%; font-weight: 800; line-height: 1.02; letter-spacing: -0.005em; }
+:lang(te) .sign, :lang(hi) .sign { line-height: 1.22; }
+.painted { border: 3px solid var(--color-ink); box-shadow: inset 0 0 0 3px #fff, 6px 6px 0 var(--color-ink); border-radius: 14px; }
+
+@layer base {
+button, [role='button'] { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+:focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+input, select, textarea { font: inherit; background: #fff; border: 1.5px solid var(--color-line); border-radius: 10px; padding: 0.6rem 0.75rem; width: 100%; min-width: 0; color: var(--color-ink); }
+input[type='checkbox'] { width: 1.15rem; height: 1.15rem; accent-color: var(--color-brand); padding: 0; }
+input[type='range'] { border: 0; padding: 0; accent-color: var(--color-brand); background: transparent; }
+details > summary { cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+th { font-weight: 700; color: var(--color-muted); }
+}
+
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.rise { animation: rise 0.22s ease-out; }
+@keyframes pulse-ring { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@media print {
+  #root { display: none; }
+  #print-root { display: block; }
+}
